@@ -67,6 +67,162 @@
     .book details[open] summary { margin-bottom: 10px; }
 
     /* 목록 */
+    .subhead { margin: 32px 0 6px; font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+    ul.list { list-style: none; margin: 0; padding: 0; }
+    ul.list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    ul.list li:last-child { border-bottom: none; }
+    ul.list .sub { display: block; font-size: .85rem; color: var(--muted); }
+
+    .go { font-size: 1.05rem; font-weight: 500; }
+
+    footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
+             font-size: .82rem; color: var(--muted); text-align: center; }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 32px 18px 48px; }
+      .book { flex-direction: column; align-items: center; text-align: center; }
+      .book img { width: 150px; }
+      .book p, .book details { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>강성훈</h1>
+      <p class="en">Kang, Sunghoon</p>
+    </header>
+
+    <section>
+      <h2>Books</h2>
+
+      <div class="book">
+        <img src="books/mechanics-of-materials-lectures-cover.jpg" alt="강의로 읽는 재료역학 표지">
+        <div>
+          <h3>강의로 읽는 재료역학</h3>
+          <div class="meta">강성훈 지음 · 게으를랩 · 2026</div>
+          <p>재료역학의 핵심을 요약하여 가볍게 읽을 수 있는 책입니다. 실제 강의를 따라가듯이 유기적인 흐름으로 구성하였습니다. 이 책을 통해 재료역학을 단순 암기 과목으로 배우지 않고 힘과 변형을 재료의 관점에서 해석할 수 있는 능력을 기를 수 있습니다.</p>
+          <a class="btn" href="books/mechanics-of-materials-lectures.pdf" target="_blank" rel="noopener">PDF 내려받기 (무료)</a>
+          <div class="info">
+            전자책(PDF) · 126쪽 · ISBN 979-11-988198-0-2<br>
+            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> — 출처를 밝히면 비영리 목적으로 자유롭게 나눌 수 있습니다(변경 금지).
+          </div>
+        </div>
+      </div>
+
+      <div class="book">
+        <img src="https://static.wikidocs.net/images/book/cover_final_0D0pBAG_sjEsvHy_7gLu7hF_4ic1cze_IBzKAue_RQW1uqT_JYCLPph_OrnS8he_iM77sci.png" alt="나는 게으른 교수입니다 표지">
+        <div>
+          <h3>나는 게으른 교수입니다</h3>
+          <div class="meta">강성훈(게으른쌤) 지음 · 위키독스 · 2025</div>
+          <p class="lead">“게으른데 교수를 할 수 있다고요?”<br>스스로를 한량이라 부르는 교수의 산문집</p>
+          <p>세상은 부지런한 사람을 좋아한다. 근면은 신성시되고 게으름은 죄악으로 여겨진다. 이 책의 저자는 이 통념을 정면으로 반박한다. 부지런하다고 소문을 내고 다녀도 모자랄 판에 스스로를 게으른 교수라고 칭한다. 책을 읽어보면 끄덕여진다. 사람이 모든 일에 부지런할 수는 없다. 하기 싫은 것에는 조금 게으름을 피워도 된다. 무언가에 꽂혀서 에너지를 쏟을 수만 있다면, 그런 것을 찾을 수 있고 실행할 수만 있다면 충분하지 않은가.</p>
+          <details>
+            <summary>책 소개 더 보기</summary>
+            <p>이 책은 저자가 지금까지 써 왔던 다양한 분야의 글을 한 권으로 엮은 것이다. 교육자답게 교육에 대한 저자의 생각을 엿볼 수 있는 부분도 많지만, 생활 꿀팁이나 상식, 기술적으로 도움이 되는 내용도 여럿 실려 있다. 특히 사소한 궁금증에서 출발하여 꼬리에 꼬리를 무는 질문들을 통해 대상에 대한 깊은 이해로 나아가는 저자의 집요함은 이 책의 주제 의식과 맞닿아 있다. 무엇보다 생각을 글로 옮기지 않고는 배기지 못하는 데에서 저자의 ‘부지런함’이 돋보인다.</p>
+            <p>정보가 가치를 가지려면 해체되고 재구성되어야 한다. 저자는 책 전반에 걸쳐서 이 철학을 놓치지 않는다. 정보나 생각의 단순한 습득에 그치지 않고 저자가 그것에 천착하여 소화하고 체화하는 과정을 독자 여러분도 같이 느껴 보길 바란다.</p>
+          </details>
+          <a class="btn" href="https://ebook-product.kyobobook.co.kr/ebook/E000012017996" target="_blank" rel="noopener noreferrer">교보문고에서 보기</a>
+        </div>
+      </div>
+
+      <h3 class="subhead">집필 중인 책들</h3>
+      <ul class="list">
+        <li>
+          <a href="https://wikidocs.net/book/12301" target="_blank" rel="noopener noreferrer">게으른쌤의 매트랩</a>
+          <span class="sub">위키독스</span>
+        </li>
+        <li>
+          <a href="https://wikidocs.net/book/10282" target="_blank" rel="noopener noreferrer">게으른쌤의 재료역학</a>
+          <span class="sub">위키독스</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lectures</h2>
+      <p class="go"><a href="https://keizikang.github.io/iscu/lectures/index.html">강의 자료 보기 →</a></p>
+    </section>
+
+    <section>
+      <h2>Articles</h2>
+      <p class="go"><a href="https://keizikang.github.io/iscu/articles/index.html">글 목록 보기 →</a></p>
+    </section>
+
+    <footer>
+      © 2026 강성훈
+    </footer>
+  </div>
+</body>
+</html><!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>강성훈 Sunghoon Kang</title>
+  <meta name="description" content="강성훈(Sunghoon Kang)의 책, 강의, 글">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFF0;
+      --text: #222;
+      --muted: #666;
+      --line: #d9d6c3;
+      --navy: #14295A;
+      --link: #2F5496;
+      --accent: #4472C4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+
+    header { text-align: center; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    header h1 { margin: 0; font-family: "Noto Serif KR", serif; font-size: 2.2rem; font-weight: 700; color: var(--navy); }
+    header .en { margin: 4px 0 0; font-size: 1.1rem; color: var(--muted); letter-spacing: .02em; }
+
+    section { margin-top: 44px; }
+    h2 {
+      margin: 0 0 18px; font-size: 1.35rem; font-weight: 700; color: var(--navy);
+      padding-bottom: 6px; border-bottom: 2px solid var(--accent); display: inline-block;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* 새 책 */
+    .book {
+      display: flex; gap: 28px; align-items: flex-start;
+      background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px;
+    }
+    .book img {
+      width: 170px; flex: none; border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(20, 41, 90, .25);
+    }
+    .book h3 { margin: 0; font-family: "Noto Serif KR", serif; font-size: 1.45rem; color: var(--navy); }
+    .book .meta { margin: 4px 0 12px; font-size: .9rem; color: var(--muted); }
+    .book p { margin: 0 0 14px; font-size: .97rem; }
+    .btn {
+      display: inline-block; padding: 9px 18px; border-radius: 6px;
+      background: var(--navy); color: #fff; font-weight: 500; font-size: .95rem;
+    }
+    .btn:hover { background: #1F3864; text-decoration: none; }
+    .info { margin-top: 14px; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    .info a { color: var(--muted); text-decoration: underline; }
+
+    .book + .book { margin-top: 18px; }
+    .book .lead { font-weight: 500; color: var(--navy); }
+    .book details { margin: 0 0 16px; }
+    .book summary { cursor: pointer; font-size: .92rem; color: var(--link); }
+    .book details[open] summary { margin-bottom: 10px; }
+
+    /* 목록 */
     ul.list { list-style: none; margin: 0; padding: 0; }
     ul.list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
     ul.list li:last-child { border-bottom: none; }
