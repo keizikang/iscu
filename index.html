@@ -60,6 +60,12 @@
     .info { margin-top: 14px; font-size: .82rem; color: var(--muted); line-height: 1.6; }
     .info a { color: var(--muted); text-decoration: underline; }
 
+    .book + .book { margin-top: 18px; }
+    .book .lead { font-weight: 500; color: var(--navy); }
+    .book details { margin: 0 0 16px; }
+    .book summary { cursor: pointer; font-size: .92rem; color: var(--link); }
+    .book details[open] summary { margin-bottom: 10px; }
+
     /* 목록 */
     ul.list { list-style: none; margin: 0; padding: 0; }
     ul.list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
@@ -75,7 +81,7 @@
       .wrap { padding: 32px 18px 48px; }
       .book { flex-direction: column; align-items: center; text-align: center; }
       .book img { width: 150px; }
-      .book p { text-align: left; }
+      .book p, .book details { text-align: left; }
     }
   </style>
 </head>
@@ -100,6 +106,22 @@
             전자책(PDF) · 126쪽 · ISBN 979-11-988198-0-2<br>
             <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> — 출처를 밝히면 비영리 목적으로 자유롭게 나눌 수 있습니다(변경 금지).
           </div>
+        </div>
+      </div>
+
+      <div class="book">
+        <img src="https://static.wikidocs.net/images/book/cover_final_0D0pBAG_sjEsvHy_7gLu7hF_4ic1cze_IBzKAue_RQW1uqT_JYCLPph_OrnS8he_iM77sci.png" alt="나는 게으른 교수입니다 표지">
+        <div>
+          <h3>나는 게으른 교수입니다</h3>
+          <div class="meta">강성훈(게으른쌤) 지음 · 위키독스 · 2025</div>
+          <p class="lead">“게으른데 교수를 할 수 있다고요?”<br>스스로를 한량이라 부르는 교수의 산문집</p>
+          <p>세상은 부지런한 사람을 좋아한다. 근면은 신성시되고 게으름은 죄악으로 여겨진다. 이 책의 저자는 이 통념을 정면으로 반박한다. 부지런하다고 소문을 내고 다녀도 모자랄 판에 스스로를 게으른 교수라고 칭한다. 책을 읽어보면 끄덕여진다. 사람이 모든 일에 부지런할 수는 없다. 하기 싫은 것에는 조금 게으름을 피워도 된다. 무언가에 꽂혀서 에너지를 쏟을 수만 있다면, 그런 것을 찾을 수 있고 실행할 수만 있다면 충분하지 않은가.</p>
+          <details>
+            <summary>책 소개 더 보기</summary>
+            <p>이 책은 저자가 지금까지 써 왔던 다양한 분야의 글을 한 권으로 엮은 것이다. 교육자답게 교육에 대한 저자의 생각을 엿볼 수 있는 부분도 많지만, 생활 꿀팁이나 상식, 기술적으로 도움이 되는 내용도 여럿 실려 있다. 특히 사소한 궁금증에서 출발하여 꼬리에 꼬리를 무는 질문들을 통해 대상에 대한 깊은 이해로 나아가는 저자의 집요함은 이 책의 주제 의식과 맞닿아 있다. 무엇보다 생각을 글로 옮기지 않고는 배기지 못하는 데에서 저자의 ‘부지런함’이 돋보인다.</p>
+            <p>정보가 가치를 가지려면 해체되고 재구성되어야 한다. 저자는 책 전반에 걸쳐서 이 철학을 놓치지 않는다. 정보나 생각의 단순한 습득에 그치지 않고 저자가 그것에 천착하여 소화하고 체화하는 과정을 독자 여러분도 같이 느껴 보길 바란다.</p>
+          </details>
+          <a class="btn" href="https://ebook-product.kyobobook.co.kr/ebook/E000012017996" target="_blank" rel="noopener noreferrer">교보문고에서 보기</a>
         </div>
       </div>
 
