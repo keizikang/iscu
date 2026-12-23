@@ -82,6 +82,28 @@
     ul.courses { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
     ul.courses li { padding: 6px 0; break-inside: avoid; }
 
+    /* 방명록 */
+    .gb-form { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; }
+    .gb-form label { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 500; }
+    .gb-form input, .gb-form textarea {
+      display: block; width: 100%; margin-bottom: 14px; padding: 9px 12px;
+      border: 1px solid #8a8a80; border-radius: 6px; background: #fff; color: var(--text);
+      font: inherit; font-size: 1rem;
+    }
+    .gb-form input { max-width: 260px; }
+    .gb-form textarea { min-height: 96px; resize: vertical; }
+    .gb-form .btn { border: 0; font-family: inherit; cursor: pointer; }
+    .gb-form .btn:disabled { opacity: .6; cursor: default; }
+    .gb-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
+    .gb-status { margin: 12px 0 0; font-size: .95rem; font-weight: 500; color: var(--navy); }
+    .gb-status:empty { display: none; }
+    .gb-status.error { color: #A32020; }
+    .gb-list { margin-top: 18px !important; }
+    .gb-list b { color: var(--navy); }
+    .gb-list time { margin-left: 8px; font-size: .82rem; color: var(--muted); }
+    .gb-list p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gb-empty { color: var(--muted); }
+
     footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
              font-size: .82rem; color: var(--muted); text-align: center; }
 
@@ -230,9 +252,130 @@
       </ul>
     </section>
 
+    <section>
+      <h2>Guestbook</h2>
+      <form class="gb-form" id="gb-form">
+        <label for="gb-name">이름</label>
+        <input id="gb-name" maxlength="20" required autocomplete="nickname">
+        <label for="gb-message">메시지</label>
+        <textarea id="gb-message" maxlength="500" required></textarea>
+        <button class="btn" type="submit">남기기</button>
+        <p class="gb-status" id="gb-status" role="status"></p>
+        <p class="gb-note">확인을 거친 뒤 이름과 함께 공개됩니다. 이메일이나 전화번호 같은 개인정보는 적지 마세요.</p>
+      </form>
+      <ul class="list gb-list" id="gb-list"></ul>
+    </section>
+
     <footer>
       © 2026 강성훈
     </footer>
   </div>
+  <script>
+  (function () {
+    // Firebase 설정값 (웹페이지에 공개되는 값입니다)
+    var PROJECT_ID = "iscu-guestbook";
+    var API_KEY = "AIzaSyCvR0kNgkAPomWFjoXtsWuH7WFMKV_jWH4";
+
+    var DOCS = "projects/" + PROJECT_ID + "/databases/(default)/documents";
+    var API = "https://firestore.googleapis.com/v1/" + DOCS;
+    var form = document.getElementById("gb-form");
+    var nameBox = document.getElementById("gb-name");
+    var messageBox = document.getElementById("gb-message");
+    var button = form.querySelector("button");
+    var status = document.getElementById("gb-status");
+    var list = document.getElementById("gb-list");
+
+    function post(action, body) {
+      return fetch(API + ":" + action + "?key=" + encodeURIComponent(API_KEY), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      });
+    }
+
+    function say(text, isError) {
+      status.textContent = text;
+      status.classList.toggle("error", !!isError);
+    }
+
+    function showNote(text) {
+      var li = document.createElement("li");
+      li.className = "gb-empty";
+      li.textContent = text;
+      list.replaceChildren(li);
+    }
+
+    function newId() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    }
+
+    // 승인된 글 불러오기 (최신순)
+    post("runQuery", {
+      structuredQuery: {
+        from: [{ collectionId: "guestbook" }],
+        where: { fieldFilter: { field: { fieldPath: "approved" }, op: "EQUAL", value: { booleanValue: true } } }
+      }
+    }).then(function (rows) {
+      var entries = rows.filter(function (r) { return r.document; }).map(function (r) {
+        var f = r.document.fields;
+        return { name: f.name.stringValue, message: f.message.stringValue, date: new Date(f.createdAt.timestampValue) };
+      }).sort(function (a, b) { return b.date - a.date; });
+
+      if (!entries.length) return showNote("첫 번째 글을 남겨 주세요.");
+
+      list.replaceChildren.apply(list, entries.map(function (e) {
+        var li = document.createElement("li");
+        var name = document.createElement("b");
+        var time = document.createElement("time");
+        var message = document.createElement("p");
+        name.textContent = e.name;
+        time.textContent = e.date.toLocaleDateString("ko-KR");
+        time.dateTime = e.date.toISOString();
+        message.textContent = e.message;
+        li.append(name, time, message);
+        return li;
+      }));
+    }).catch(function () {
+      showNote("방명록을 불러오지 못했습니다.");
+    });
+
+    // 글 남기기
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = nameBox.value.trim();
+      var message = messageBox.value.trim();
+      if (!name || !message) return say("이름과 메시지를 모두 적어 주세요.", true);
+
+      button.disabled = true;
+      say("보내는 중입니다…");
+      post("commit", {
+        writes: [{
+          update: {
+            name: DOCS + "/guestbook/" + newId(),
+            fields: {
+              name: { stringValue: name },
+              message: { stringValue: message },
+              approved: { booleanValue: false }
+            }
+          },
+          updateTransforms: [{ fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" }],
+          currentDocument: { exists: false }
+        }]
+      }).then(function () {
+        form.reset();
+        say("고맙습니다! 확인 후 공개됩니다.");
+      }).catch(function () {
+        say("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
+      }).finally(function () {
+        button.disabled = false;
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
