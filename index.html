@@ -73,6 +73,9 @@
     ul.list li:last-child { border-bottom: none; }
     ul.list .sub { display: block; font-size: .85rem; color: var(--muted); }
 
+    ul.courses { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
+    ul.courses li { padding: 6px 0; break-inside: avoid; }
+
     .go { font-size: 1.05rem; font-weight: 500; }
 
     footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
@@ -141,7 +144,18 @@
 
     <section>
       <h2>Lectures</h2>
-      <p class="go"><a href="https://keizikang.github.io/iscu/lectures/index.html">강의 자료 보기 →</a></p>
+      <ul class="courses">
+        <li>수학없는물리</li>
+        <li>대학물리</li>
+        <li>기계공학개론</li>
+        <li>정역학</li>
+        <li>재료역학</li>
+        <li>동역학</li>
+        <li>수치해석 (<a href="https://drive.google.com/drive/folders/1s_ovzMwjib7EX1LdmjwWJ6Ghz-IQ8-XP?usp=drive_link" target="_blank" rel="noopener noreferrer">실습파일</a>)</li>
+        <li>기계요소설계</li>
+        <li>기구학</li>
+        <li>기계제어+AI</li>
+      </ul>
     </section>
 
     <section>
