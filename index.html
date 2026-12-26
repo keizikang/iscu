@@ -59,6 +59,7 @@
       background: var(--navy); color: #fff; font-weight: 500; font-size: .95rem;
     }
     .btn:hover { background: #1F3864; text-decoration: none; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .info { margin-top: 14px; font-size: .82rem; color: var(--muted); line-height: 1.6; }
     .info a { color: var(--muted); text-decoration: underline; }
 
@@ -114,6 +115,7 @@
       .book { flex-direction: column; align-items: center; text-align: center; }
       .book img { width: 150px; }
       .book p, .book details { text-align: left; }
+      .btns { justify-content: center; }
     }
   </style>
 </head>
@@ -155,7 +157,10 @@
             <p>이 책은 저자가 지금까지 써 왔던 다양한 분야의 글을 한 권으로 엮은 것이다. 교육자답게 교육에 대한 저자의 생각을 엿볼 수 있는 부분도 많지만, 생활 꿀팁이나 상식, 기술적으로 도움이 되는 내용도 여럿 실려 있다. 특히 사소한 궁금증에서 출발하여 꼬리에 꼬리를 무는 질문들을 통해 대상에 대한 깊은 이해로 나아가는 저자의 집요함은 이 책의 주제 의식과 맞닿아 있다. 무엇보다 생각을 글로 옮기지 않고는 배기지 못하는 데에서 저자의 ‘부지런함’이 돋보인다.</p>
             <p>정보가 가치를 가지려면 해체되고 재구성되어야 한다. 저자는 책 전반에 걸쳐서 이 철학을 놓치지 않는다. 정보나 생각의 단순한 습득에 그치지 않고 저자가 그것에 천착하여 소화하고 체화하는 과정을 독자 여러분도 같이 느껴 보길 바란다.</p>
           </details>
-          <a class="btn" href="https://ebook-product.kyobobook.co.kr/ebook/E000012017996" target="_blank" rel="noopener noreferrer">교보문고에서 보기</a>
+          <div class="btns">
+            <a class="btn" href="https://ebook-product.kyobobook.co.kr/ebook/E000012017996" target="_blank" rel="noopener noreferrer">교보문고에서 보기</a>
+            <a class="btn" href="https://wikidocs.net/book/16688" target="_blank" rel="noopener noreferrer">위키독스에서 보기</a>
+          </div>
         </div>
       </div>
 
